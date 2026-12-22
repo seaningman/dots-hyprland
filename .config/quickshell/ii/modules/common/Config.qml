@@ -96,6 +96,9 @@ Singleton {
                     property bool automatic: true
                     property real backgroundTransparency: 0.11
                     property real contentTransparency: 0.57
+                    property int kittyOpacity: 100
+                    property bool kittyBlur: false
+                    property int kittyBlurSize: 10
                 }
                 property JsonObject wallpaperTheming: JsonObject {
                     property bool enableAppsAndShell: true

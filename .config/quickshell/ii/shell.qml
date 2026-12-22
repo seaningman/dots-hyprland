@@ -33,6 +33,32 @@ ShellRoot {
     }
 
 
+    // Reload once after a burst of opacity edits in the settings window.
+    Connections {
+        target: Config.options.appearance.transparency
+        enabled: Config.ready
+        function onKittyBlurChanged() {
+            blurReload.restart()
+        }
+        function onKittyBlurSizeChanged() {
+            if (Config.options.appearance.transparency.kittyBlur)
+                blurReload.restart()
+        }
+        function onKittyOpacityChanged() {
+            kittyReload.restart()
+        }
+    }
+    Timer {
+        id: blurReload
+        interval: 300
+        onTriggered: Quickshell.execDetached(["hyprctl", "reload"])
+    }
+    Timer {
+        id: kittyReload
+        interval: 200
+        onTriggered: Quickshell.execDetached(["pkill", "-USR1", "-u", String(Quickshell.env("USER")), "-x", "kitty"])
+    }
+
     LazyLoader {
         active: Config.ready
         component: IllogicalImpulseFamily {}

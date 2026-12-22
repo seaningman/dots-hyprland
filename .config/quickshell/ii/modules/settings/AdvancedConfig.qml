@@ -7,6 +7,41 @@ ContentPage {
     forceWidth: true
 
     ContentSection {
+        icon: "terminal"
+        title: Translation.tr("Kitty")
+
+        ConfigSpinBox {
+            icon: "opacity"
+            text: Translation.tr("Background opacity (%)")
+            from: 0
+            to: 100
+            stepSize: 1
+            value: Config.options.appearance.transparency.kittyOpacity
+            onValueChanged: Config.options.appearance.transparency.kittyOpacity = value
+        }
+        ConfigSwitch {
+            buttonIcon: "blur_on"
+            text: Translation.tr("Background blur")
+            checked: Config.options.appearance.transparency.kittyBlur
+            onCheckedChanged: Config.options.appearance.transparency.kittyBlur = checked
+            StyledToolTip {
+                text: Translation.tr("Set background opacity below 100% to see the blur.")
+            }
+        }
+        ConfigSpinBox {
+            icon: "blur_linear"
+            text: Translation.tr("Blur strength (shared across Hyprland)")
+            enabled: Config.options.appearance.transparency.kittyBlur
+            opacity: enabled ? 1 : 0.5
+            from: 1
+            to: 20
+            stepSize: 1
+            value: Config.options.appearance.transparency.kittyBlurSize
+            onValueChanged: Config.options.appearance.transparency.kittyBlurSize = value
+        }
+    }
+
+    ContentSection {
         icon: "colors"
         title: Translation.tr("Color generation")
 
